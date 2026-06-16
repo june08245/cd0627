@@ -1,0 +1,206 @@
+
+
+<!DOCTYPE html>
+
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>6月27日までのカウントダウン 💕</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Noto+Sans+JP:wght@300;400;700&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+min-height:100vh;
+background: linear-gradient(160deg,#1a0828 0%,#2d1040 40%,#1a0c20 100%);
+font-family:‘Noto Sans JP’,sans-serif;
+display:flex; flex-direction:column;
+align-items:center; justify-content:center;
+overflow:hidden; position:relative;
+}
+
+.petal { position:fixed; pointer-events:none; animation:floatUp linear infinite; opacity:0; }
+@keyframes floatUp {
+0%{transform:translateY(110vh) rotate(0deg);opacity:0}
+10%{opacity:0.8} 90%{opacity:0.4}
+100%{transform:translateY(-10vh) rotate(40deg);opacity:0}
+}
+
+/* 星 */
+.star { position:fixed; border-radius:50%; background:#fff; pointer-events:none; animation:twinkle ease-in-out infinite; }
+@keyframes twinkle { 0%,100%{opacity:0.1} 50%{opacity:0.9} }
+
+.card {
+position:relative; z-index:2;
+background:rgba(255,255,255,0.07);
+backdrop-filter:blur(20px);
+border:1.5px solid rgba(255,160,200,0.25);
+border-radius:36px;
+padding:48px 36px 44px;
+max-width:360px; width:90%;
+text-align:center;
+box-shadow:0 16px 60px rgba(200,50,120,0.2);
+}
+
+.subtitle { font-size:11px; letter-spacing:5px; text-transform:uppercase; color:rgba(255,160,200,0.5); margin-bottom:20px; }
+
+.heart-anim { font-size:44px; display:block; margin-bottom:14px; animation:heartbeat 1.8s ease-in-out infinite; }
+@keyframes heartbeat { 0%,100%{transform:scale(1)} 40%{transform:scale(1.2)} 60%{transform:scale(1.1)} }
+
+.target-label { font-size:15px; font-weight:700; color:#ffb0d8; margin-bottom:32px; letter-spacing:2px; }
+.target-sub { font-size:12px; color:rgba(255,160,200,0.5); margin-top:4px; letter-spacing:1px; }
+
+.rings { display:flex; align-items:center; justify-content:center; gap:8px; margin-bottom:28px; }
+.ring-wrap { position:relative; width:86px; height:86px; }
+.ring-inner { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+.ring-num { font-family:‘Pacifico’,cursive; font-size:24px; line-height:1; }
+.ring-lbl { font-size:9px; letter-spacing:1px; color:rgba(255,160,200,0.5); margin-top:3px; }
+.colon { font-size:24px; color:rgba(255,160,200,0.3); margin-bottom:14px; font-weight:300; }
+
+.bar-wrap { margin-bottom:24px; }
+.bar-bg { width:100%; height:6px; background:rgba(255,160,200,0.1); border-radius:99px; overflow:hidden; margin-bottom:8px; }
+.bar-fill { height:100%; background:linear-gradient(90deg,#ffb0d8,#e050a0); border-radius:99px; transition:width 1s linear; }
+.bar-label { font-size:12px; color:rgba(255,160,200,0.5); }
+
+.message { font-size:13px; color:rgba(255,200,230,0.6); letter-spacing:1px; margin-top:4px; animation:pulse 3s ease-in-out infinite; }
+@keyframes pulse { 0%,100%{opacity:0.5} 50%{opacity:1} }
+
+.done-wrap { padding:10px 0; }
+.done-text { font-family:‘Pacifico’,cursive; font-size:28px; color:#ffb0d8; }
+.done-sub { font-size:14px; color:rgba(255,160,200,0.6); margin-top:12px; line-height:1.8; }
+</style>
+
+</head>
+<body>
+
+<script>
+  // 星
+  for(let i=0;i<30;i++){
+    const s=document.createElement('div');
+    s.className='star';
+    s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;width:${i%3?2:3}px;height:${i%3?2:3}px;animation-duration:${2+Math.random()*3}s;animation-delay:${Math.random()*3}s`;
+    document.body.appendChild(s);
+  }
+  // 花びら
+  const pe=['💕','🌹','✨','💋','🌸','💗','🔥','❤️'];
+  for(let i=0;i<14;i++){
+    const el=document.createElement('div');
+    el.className='petal'; el.textContent=pe[i%pe.length];
+    el.style.cssText=`left:${Math.random()*100}%;font-size:${12+Math.random()*16}px;animation-duration:${8+Math.random()*10}s;animation-delay:${Math.random()*10}s`;
+    document.body.appendChild(el);
+  }
+</script>
+
+<div class="card">
+  <div class="subtitle">love date countdown</div>
+  <span class="heart-anim">💕</span>
+  <div class="target-label">6月27日 午前8:00</div>
+  <div class="target-sub">ラブラブデート当日 🌹</div>
+
+  <div id="ringsWrap" style="margin-top:28px;">
+    <div class="rings">
+      <div class="ring-wrap">
+        <svg width="86" height="86" viewBox="0 0 86 86">
+          <circle cx="43" cy="43" r="36" fill="none" stroke="rgba(255,160,200,0.12)" stroke-width="6"/>
+          <circle id="rD" cx="43" cy="43" r="36" fill="none" stroke="#ffb0d8"
+            stroke-width="6" stroke-dasharray="226.2" stroke-dashoffset="226.2"
+            stroke-linecap="round" transform="rotate(-90 43 43)"
+            style="transition:stroke-dashoffset 0.6s ease"/>
+        </svg>
+        <div class="ring-inner">
+          <span class="ring-num" id="nD" style="color:#ffb0d8">00</span>
+          <span class="ring-lbl">日</span>
+        </div>
+      </div>
+      <div class="colon">:</div>
+      <div class="ring-wrap">
+        <svg width="86" height="86" viewBox="0 0 86 86">
+          <circle cx="43" cy="43" r="36" fill="none" stroke="rgba(255,160,200,0.12)" stroke-width="6"/>
+          <circle id="rH" cx="43" cy="43" r="36" fill="none" stroke="#e090c8"
+            stroke-width="6" stroke-dasharray="226.2" stroke-dashoffset="226.2"
+            stroke-linecap="round" transform="rotate(-90 43 43)"
+            style="transition:stroke-dashoffset 0.6s ease"/>
+        </svg>
+        <div class="ring-inner">
+          <span class="ring-num" id="nH" style="color:#e090c8">00</span>
+          <span class="ring-lbl">時間</span>
+        </div>
+      </div>
+      <div class="colon">:</div>
+      <div class="ring-wrap">
+        <svg width="86" height="86" viewBox="0 0 86 86">
+          <circle cx="43" cy="43" r="36" fill="none" stroke="rgba(255,160,200,0.12)" stroke-width="6"/>
+          <circle id="rM" cx="43" cy="43" r="36" fill="none" stroke="#c070a8"
+            stroke-width="6" stroke-dasharray="226.2" stroke-dashoffset="226.2"
+            stroke-linecap="round" transform="rotate(-90 43 43)"
+            style="transition:stroke-dashoffset 0.6s ease"/>
+        </svg>
+        <div class="ring-inner">
+          <span class="ring-num" id="nM" style="color:#c070a8">00</span>
+          <span class="ring-lbl">分</span>
+        </div>
+      </div>
+    </div>
+
+```
+<div class="bar-wrap">
+  <div class="bar-bg"><div class="bar-fill" id="barFill" style="width:0%"></div></div>
+  <div class="bar-label" id="barLabel">計算中...</div>
+</div>
+
+<div class="message" id="msg">もうすぐ会えるね 💕</div>
+```
+
+  </div>
+
+  <div class="done-wrap" id="doneWrap" style="display:none">
+    <div class="done-text">🎉 今日だよ！</div>
+    <div class="done-sub">楽しいデートにしてね 💕<br/>ずっと一緒にいたいな 🌹</div>
+  </div>
+</div>
+
+<script>
+  const TARGET = new Date('2026-06-27T08:00:00+09:00');
+  const NOW_BASE = new Date();
+  const TOTAL = TARGET - NOW_BASE;
+  const CIRC = 226.2;
+
+  const messages = ['もうすぐ会えるね 💕','待ち遠しいな 🌹','ドキドキしてる ❤️','早く会いたい 💋','一緒にいたいな ✨'];
+  let msgIdx = 0;
+  setInterval(()=>{
+    msgIdx = (msgIdx+1)%messages.length;
+    const el = document.getElementById('msg');
+    if(el) el.textContent = messages[msgIdx];
+  }, 3000);
+
+  function setRing(id,val,max){
+    const pct=Math.min(val/max,1);
+    document.getElementById('r'+id).style.strokeDashoffset=CIRC*(1-pct);
+    document.getElementById('n'+id).textContent=String(val).padStart(2,'0');
+  }
+
+  function tick(){
+    const diff=TARGET-new Date();
+    if(diff<=0){
+      document.getElementById('ringsWrap').style.display='none';
+      document.getElementById('doneWrap').style.display='block';
+      return;
+    }
+    const days=Math.floor(diff/86400000);
+    const hours=Math.floor((diff%86400000)/3600000);
+    const mins=Math.floor((diff%3600000)/60000);
+    setRing('D',days,30);
+    setRing('H',hours,24);
+    setRing('M',mins,60);
+    const pct=Math.min((TOTAL-diff)/TOTAL*100,100);
+    document.getElementById('barFill').style.width=pct+'%';
+    document.getElementById('barLabel').textContent=
+      days>0?`あと ${days}日 ${hours}時間`:`あと ${hours}時間 ${mins}分`;
+    setTimeout(tick,1000);
+  }
+  tick();
+</script>
+
+</body>
+</html>
